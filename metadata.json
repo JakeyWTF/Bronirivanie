@@ -1,0 +1,6 @@
+{
+  "name": "Час Пик — Учёт бронирования столов",
+  "description": "Система управления посадкой, интерактивным планом зала, таймлайном смен, листом ожидания и базой гостей для баров и ресторанов.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

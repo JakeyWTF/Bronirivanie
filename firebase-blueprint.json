@@ -1,0 +1,388 @@
+{
+  "entities": {
+    "Venue": {
+      "title": "Venue",
+      "description": "Bar or restaurant venue profile and service schedule configuration.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "openHour": {
+          "type": "integer",
+          "description": "Opening hour (0-23)"
+        },
+        "closeHour": {
+          "type": "integer",
+          "description": "Closing hour (1-28, where 26 means 02:00 next day)"
+        },
+        "defaultDurationMinutes": {
+          "type": "integer",
+          "description": "Default booking duration in minutes (30-240)"
+        },
+        "seeded": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "city",
+        "openHour",
+        "closeHour",
+        "defaultDurationMinutes",
+        "seeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DiningTable": {
+      "title": "DiningTable",
+      "description": "A physical table or bar seat on the venue floor plan.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "venueId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "zone": {
+          "type": "string",
+          "enum": ["main", "bar", "vip", "terrace"]
+        },
+        "seats": {
+          "type": "integer"
+        },
+        "shape": {
+          "type": "string",
+          "enum": ["round", "rect", "booth", "bar_stool"]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "venueId",
+        "label",
+        "zone",
+        "seats",
+        "shape",
+        "x",
+        "y",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Table reservation record for a specific date, time, and party.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "venueId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tableId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "guestId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "guestName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "guestPhone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "partySize": {
+          "type": "integer"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-9]{2}:[0-9]{2}$"
+        },
+        "durationMinutes": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "seated", "completed", "cancelled", "no_show"]
+        },
+        "source": {
+          "type": "string",
+          "enum": ["phone", "walk_in", "web", "vip_concierge"]
+        },
+        "deposit": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "venueId",
+        "tableId",
+        "guestId",
+        "guestName",
+        "guestPhone",
+        "partySize",
+        "date",
+        "startTime",
+        "durationMinutes",
+        "status",
+        "source",
+        "deposit",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Guest": {
+      "title": "Guest",
+      "description": "Guest CRM profile with visit count, VIP flag, and seating preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "venueId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "vip": {
+          "type": "boolean"
+        },
+        "visitsCount": {
+          "type": "integer"
+        },
+        "lastVisitDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "venueId",
+        "name",
+        "phone",
+        "vip",
+        "visitsCount",
+        "lastVisitDate",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WaitlistEntry": {
+      "title": "WaitlistEntry",
+      "description": "Walk-in guest queued in the waitlist awaiting an open table.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "venueId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "guestName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "guestPhone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "partySize": {
+          "type": "integer"
+        },
+        "preferredZone": {
+          "type": "string",
+          "enum": ["any", "main", "bar", "vip", "terrace"]
+        },
+        "quotedMinutes": {
+          "type": "integer"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "seated", "cancelled", "expired"]
+        },
+        "assignedTableId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "venueId",
+        "guestName",
+        "guestPhone",
+        "partySize",
+        "preferredZone",
+        "quotedMinutes",
+        "date",
+        "status",
+        "assignedTableId",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/venues/{venueId}": {
+      "schema": { "$ref": "#/entities/Venue" },
+      "description": "Venue workspace documents owned by an authenticated host/manager."
+    },
+    "/venues/{venueId}/tables/{tableId}": {
+      "schema": { "$ref": "#/entities/DiningTable" },
+      "description": "Floor plan tables belonging to a venue."
+    },
+    "/venues/{venueId}/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Table bookings and walk-in seating records for a venue."
+    },
+    "/venues/{venueId}/guests/{guestId}": {
+      "schema": { "$ref": "#/entities/Guest" },
+      "description": "Guest directory and VIP preferences for a venue."
+    },
+    "/venues/{venueId}/waitlist/{waitlistId}": {
+      "schema": { "$ref": "#/entities/WaitlistEntry" },
+      "description": "Active walk-in waitlist entries for a venue."
+    }
+  }
+}
